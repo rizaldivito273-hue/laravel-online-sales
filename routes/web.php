@@ -4,9 +4,11 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\StockController;
+use App\Http\Controllers\Admin\ShippingServiceController;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return redirect()->route('admin.products.index');
 })->name('shop.index');
 
 Route::middleware('guest')->group(function () {
@@ -28,4 +30,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
     Route::resource('products', AdminProductController::class)->except('show');
-});
+
+    Route::get('/stock', [StockController::class, 'create'])->name('stock.create');
+    Route::get('/stock/history', [StockController::class, 'index'])->name('stock.index');
+Route::post('/stock', [StockController::class, 'store'])->name('stock.store');
+Route::get('/shipping', [ShippingServiceController::class, 'index'])->name('shipping.index');
+Route::post('/shipping', [ShippingServiceController::class, 'store'])->name('shipping.store');
+Route::put('/shipping/{shipping}', [ShippingServiceController::class, 'update'])->name('shipping.update');
+Route::delete('/shipping/{shipping}', [ShippingServiceController::class, 'destroy'])->name('shipping.destroy');
+}); 
