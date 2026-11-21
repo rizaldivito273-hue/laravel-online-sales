@@ -12,10 +12,24 @@
 <nav class="container nav" aria-label="Navigasi utama">
 <a class="brand" href="{{ route('shop.index') }}">
 <span class="brand-mark" aria-hidden="true">↗</span>ruangbelanja<span style="color:#7aa487">.</span></a><a href="{{ route('shop.index') }}" @if(request()->routeIs('shop.*')) aria-current="page" @endif>Jelajahi Produk</a>
-@auth @if(auth()->user()->role==='customer')@if(Route::has('cart.index'))<a href="{{ route('cart.index') }}" @if(request()->routeIs('cart.*')) aria-current="page" @endif>Keranjang ({{ array_sum(session('cart',[])) }})</a>@endif
-@if(Route::has('orders.index'))
-<a href="{{ route('orders.index') }}" @if(request()->routeIs('orders.*')) aria-current="page" @endif>Pesanan</a>@endif
-@else<a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>@endif<span class="account">Halo, {{ auth()->user()->name }}</span><form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-light">Keluar</button></form>@else<a href="{{ route('login') }}">Masuk</a><a class="btn" href="{{ route('register') }}">Daftar</a>@endauth</nav></header>
+@auth
+    @if(auth()->user()->role === 'customer')
+        @if(Route::has('cart.index'))
+            <a href="{{ route('cart.index') }}" @if(request()->routeIs('cart.*')) aria-current="page" @endif>Keranjang</a>
+        @endif
+    @else
+        <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+    @endif
+    <span class="account">Halo, {{ auth()->user()->name }}</span>
+    <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+        @csrf
+        <button type="submit">Keluar</button>
+    </form>
+@endauth
+@guest
+    <a href="{{ route('login') }}">Masuk</a>
+@endguest
+
 <main class="container">@include('layouts.flash') @yield('content')</main>
 <footer class="container footer"><strong>ruangbelanja.</strong>
 <span>Proyek praktikum Laravel · Admin & Pelanggan</span>
