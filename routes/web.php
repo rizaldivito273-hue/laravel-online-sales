@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\ShippingServiceController;
 use App\Http\Controllers\ProductCatalogController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', [ProductCatalogController::class, 'index'])->name('shop.index');
 Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])->name('shop.show');
@@ -38,4 +39,15 @@ Route::get('/shipping', [ShippingServiceController::class, 'index'])->name('ship
 Route::post('/shipping', [ShippingServiceController::class, 'store'])->name('shipping.store');
 Route::put('/shipping/{shipping}', [ShippingServiceController::class, 'update'])->name('shipping.update');
 Route::delete('/shipping/{shipping}', [ShippingServiceController::class, 'destroy'])->name('shipping.destroy');
-}); 
+});
+
+
+Route::middleware(['auth','role:customer'])->group(function () {
+    Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+});
+
+
+
