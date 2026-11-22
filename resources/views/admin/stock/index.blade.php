@@ -3,7 +3,10 @@
 @section('title', 'Riwayat Stok')
 
 @section('content')
-    <h1>Riwayat Stok Masuk</h1>
+    <div class="row" style="justify-content:space-between">
+        <h1>Riwayat Stok Masuk</h1>
+        <a class="btn" href="{{ route('admin.stock.create') }}">Barang Masuk</a>
+    </div>
 
     @if(isset($movements) && count($movements) > 0)
         <ul>
