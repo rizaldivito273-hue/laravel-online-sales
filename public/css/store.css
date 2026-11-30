@@ -879,4 +879,40 @@ hr {
     .section-heading h2 {
         font-size: 23px
     }
+        
+        @media (max-width: 430px) {
+  .hero h1 {
+    font-size: 32px;
+    
+  }
+
+  .nav .btn-light {
+    padding: 7px 10px;
+    min-height: 34px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --accent: #2563eb;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+    }
+} 
